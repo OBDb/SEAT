@@ -945,12 +945,20 @@
 { "hdr": "744", "rax": "7AE", "fcm1": true, "din": "03", "dbg": true, "cmd": {"22": "1DA7"}, "freq": 1,
   "signals": [
     {"id": "SEAT_OBC_HIGH_V_OUTPUT", "path": "Battery", "fmt": { "len": 16, "max": 6553.5, "div": 10, "unit": "volts" }, "name": "High voltage output"},
-    {"id": "SEAT_CHG_OUT_V",         "path": "Battery", "fmt": { "len": 8,  "max": 255,               "unit": "volts" }, "name": "Charger output voltage"}
+    {"id": "SEAT_CHG_OUT_V",         "path": "Battery", "fmt": { "len": 8,  "max": 255,               "unit": "volts" }, "name": "Charger output voltage"},
+    {"id": "SEAT_AC_CHARGING", "path": "Battery", "name": "AC charging", "suggestedMetric": "isCharging", "fmt": {"len": 8, "map": {
+          "0": { "description": "Not charging", "value": "NOT_CHARGING" },
+          "1": { "description": "Charging",     "value": "CHARGING" },
+          "2": { "description": "Charging",     "value": "CHARGING" },
+          "3": { "description": "Charging",     "value": "CHARGING" }
+        }}
+    }
   ]},
 { "hdr": "744", "rax": "7AE", "fcm1": true, "din": "03", "dbg": true, "cmd": {"22": "1DD0"}, "freq": 1,
   "signals": [
-    {"id": "SEAT_CHRGR_SOC_DISP",        "path": "Battery", "fmt": { "len": 8, "max": 100, "div": 2, "unit": "percent" }, "name": "HV battery state of charge display"},
-    {"id": "SEAT_E_TRON_CHRGR_SOC_DISP", "path": "Battery", "fmt": { "len": 8, "max": 100, "div": 2, "unit": "percent" }, "name": "HV battery state of charge display", "suggestedMetric": "stateOfCharge"}
+    {"id": "SEAT_CHRGR_SOC_DISP",        "path": "Battery", "fmt": { "len": 8,  "max": 100, "div": 2,  "unit": "percent" }, "name": "HV battery state of charge display"},
+    {"id": "SEAT_CHRGR_SOC_DISP_J12",    "path": "Battery", "fmt": { "len": 16, "max": 100, "div": 10, "unit": "percent" }, "name": "HV battery state of charge display"},
+    {"id": "SEAT_E_TRON_CHRGR_SOC_DISP", "path": "Battery", "fmt": { "len": 8,  "max": 100, "div": 2,  "unit": "percent" }, "name": "HV battery state of charge display", "suggestedMetric": "stateOfCharge"}
   ]},
 { "hdr": "744", "rax": "7AE", "fcm1": true, "din": "03", "dbg": true, "cmd": {"22": "1DD3"}, "freq": 1,
   "signals": [
@@ -1014,8 +1022,8 @@
 { "hdr": "746", "rax": "7B0", "fcm1": true, "dbg": true, "cmd": {"22": "260C"}, "freq": 5,
   "signals": [
     {"id": "SEAT_CLIMATE_FR_L_DEFL_T",    "path": "Engine",  "fmt": { "len": 8,  "max": 84.915,                 "mul": 0.333,                          "unit": "celsius" }, "name": "Front left deflector temperature"},
-    {"id": "SEAT_FRONT_LEFT_DEFLECTOR_T", "path": "Climate", "fmt": { "len": 8,  "max": 84.915,                               "div": 3,                "unit": "celsius" }, "name": "Front left deflector temperature"},
-    {"id": "SEAT_HVAC_FL_VENT_T",         "path": "Climate", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8,               "div": 10, "sign": true, "unit": "celsius" }, "name": "Front left vent temperature"}
+    {"id": "SEAT_FL_DEFL_T",              "path": "Climate", "fmt": { "len": 16, "max": 3276.7, "min": -3276.8,               "div": 10, "sign": true, "unit": "celsius" }, "name": "Temperature, front left deflector"},
+    {"id": "SEAT_FRONT_LEFT_DEFLECTOR_T", "path": "Climate", "fmt": { "len": 8,  "max": 84.915,                               "div": 3,                "unit": "celsius" }, "name": "Front left deflector temperature"}
   ]},
 { "hdr": "746", "rax": "7B0", "fcm1": true, "dbg": true, "cmd": {"22": "260D"}, "freq": 5,
   "signals": [
@@ -6994,7 +7002,8 @@
   ]},
 { "hdr": "7E5", "rax": "7ED", "din": "03", "dbg": true, "cmd": {"22": "1802"}, "freq": 0.25,
   "signals": [
-    {"id": "SEAT_BMS_I", "path": "Battery", "fmt": { "len": 16, "max": 166269, "min": -1500, "mul": 2.56, "add": -1500, "nullmin": -1500, "unit": "amps" }, "name": "HV battery current", "suggestedMetric": "tractionBatteryCurrent"}
+    {"id": "SEAT_BMS_I",        "path": "Battery", "fmt": { "len": 24, "max": 166272, "min": -1500,              "div": 100, "add": -1500, "nullmin": -1500, "unit": "amps" }, "name": "HV battery current", "suggestedMetric": "tractionBatteryCurrent"},
+    {"id": "SEAT_E_TRON_BMS_I", "path": "Battery", "fmt": { "len": 16, "max": 166269, "min": -1500, "mul": 2.56,             "add": -1500, "nullmin": -1500, "unit": "amps" }, "name": "HV battery current", "suggestedMetric": "tractionBatteryCurrent"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "180A"}, "freq": 1,
   "signals": [
@@ -7852,9 +7861,9 @@
     {"id": "SEAT_HVBAT_SOH_J12",    "path": "Battery", "fmt": { "len": 16, "max": 100,                                  "div": 10, "add": -1369.5,   "nullmin": 0,                  "unit": "percent" }, "name": "HV battery health", "suggestedMetric": "stateOfHealth"},
     {"id": "SEAT_E_TRON_HVBAT_SOH", "path": "Battery", "fmt": { "len": 16, "max": 6524, "min": -1798.574, "mul": 0.127,            "add": -1798.574,               "nullmax": 6524, "unit": "percent" }, "name": "HV battery health", "suggestedMetric": "stateOfHealth"}
   ]},
-{ "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "7448"}, "freq": 1,
+{ "hdr": "7E5", "rax": "7ED", "dbg": true, "cmd": {"22": "7448"}, "freq": 5,
   "signals": [
-    {"id": "SEAT_HVBAT_MODE_0_STANDBY_1_2_3_4_5_6_7", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "High voltage battery mode"}
+    {"id": "SEAT_HVBAT_MODE", "path": "Battery", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "HV battery mode"}
   ]},
 { "hdr": "7E5", "rax": "7ED", "din": "03", "dbg": true, "cmd": {"22": "80EC"}, "freq": 1,
   "signals": [
@@ -9134,7 +9143,7 @@
 { "hdr": "FC00", "rax": "FE007B", "pri": "17", "tst": "7B", "dbg": true, "cmd": {"22": "7448"}, "freq": 1,
   "signals": [
     {"id": "SEAT_RAPID_CHARGE_PORT", "path": "Battery", "fmt": {"bix": 4, "len": 1, "max": 1, "unit": "noyes" }, "name": "Charging, rapid?"},
-    {"id": "SEAT_AC_CHARGING",       "path": "Battery", "fmt": {"bix": 5, "len": 1, "max": 1, "unit": "noyes" }, "name": "AC charging"},
+    {"id": "SEAT_AC_CHARGING_V2",    "path": "Battery", "fmt": {"bix": 5, "len": 1, "max": 1, "unit": "noyes" }, "name": "AC charging"},
     {"id": "SEAT_DRIVE_MODE", "path": "Battery", "name": "Current gear", "fmt": {"bix": 7, "len": 1, "map": {
           "0": { "description": "Standby", "value": "STANDBY" },
           "1": { "description": "Driving", "value": "DRIVING" }
